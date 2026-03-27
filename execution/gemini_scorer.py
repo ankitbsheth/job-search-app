@@ -97,7 +97,7 @@ def _extract_skills_batch(jobs_batch: list[dict]) -> dict:
         raise EnvironmentError("GEMINI_API_KEY not found in .env")
 
     prompt = _build_extraction_prompt(jobs_batch)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0}
@@ -207,7 +207,7 @@ def _score_batch(profile: dict, jobs_with_skills: list[dict]) -> list[dict]:
         raise EnvironmentError("GEMINI_API_KEY not found in .env")
 
     prompt = _build_scoring_prompt(profile, jobs_with_skills)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}
