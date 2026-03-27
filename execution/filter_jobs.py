@@ -25,10 +25,10 @@ DATA_DIR = Path("/tmp/data") if IS_VERCEL else ROOT / "data"
 
 DATA_DIR.mkdir(exist_ok=True, parents=True)
 
-MATCH_THRESHOLD = 60  # Only jobs scoring above this are included
+MATCH_THRESHOLD = 65  # Only jobs scoring above this are included
 
 
-def filter_and_sort(scored_jobs: list[dict], threshold: float = 65.0) -> list[dict]:
+def filter_and_sort(scored_jobs: list[dict], threshold: float = MATCH_THRESHOLD) -> list[dict]:
     """
     Filters jobs by match_score and sorts descending.
     Returns only jobs that passed the threshold.
