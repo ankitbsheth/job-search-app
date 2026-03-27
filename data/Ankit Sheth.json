@@ -1,0 +1,61 @@
+{
+  "name": "Ankit Sheth",
+  "current_title": "Product Owner",
+  "years_experience": 13,
+  "skills": [
+    "Agile",
+    "Scrum",
+    "Jira",
+    "Confluence",
+    "Figma",
+    "Miro",
+    "Stakeholder Management",
+    "User Stories",
+    "Sprint Planning",
+    "Backlog Grooming",
+    "Product Roadmap",
+    "Requirements Gathering",
+    "Process Improvement",
+    "Microsoft Teams",
+    "Excel",
+    "Cross-functional Collaboration",
+    "Business Analysis"
+  ],
+  "industries": [
+    "Healthcare",
+    "Pharmacy",
+    "Insurance",
+    "Retail"
+  ],
+  "certifications": [
+    "Certified Scrum Product Owner (CSPO)",
+    "Certified Scrum Master (CSM)",
+    "Project Management Professional (PMP)",
+    "SAFe Agilist"
+  ],
+  "education": "Master's Degree",
+  "target_titles": [
+    "Product Owner",
+    "Senior Product Owner",
+    "Product Manager",
+    "Senior Product Manager",
+    "Senior Business Analyst"
+  ],
+  "seniority": [
+    "Mid",
+    "Senior"
+  ],
+  "salary_min": 100000,
+  "salary_max": 150000,
+  "location": "Toronto, ON",
+  "radius_km": 50,
+  "work_mode": [
+    "Hybrid",
+    "Remote",
+    "On-site"
+  ],
+  "must_have_skills": [],
+  "nice_to_have_skills": [],
+  "dealbreakers": [],
+  "source": "placeholder"
+}

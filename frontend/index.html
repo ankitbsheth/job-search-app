@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobMatch AI — Smart Job Search</title>
+  <meta name="description"
+    content="AI-powered job search that scores listings against your profile and surfaces only matches above 65%." />
+  <link rel="stylesheet" href="/index.css" />
+</head>
+
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header>
+    <div class="header-brand">
+      <div class="header-logo">🎯</div>
+      <div>
+        <div class="header-title">JobMatch AI</div>
+        <div class="header-sub">Only shows matches &gt;65% &mdash; powered by Gemini</div>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-text">Ready</span>
+    </div>
+  </header>
+
+  <!-- ── App Layout ─────────────────────────────────────────── -->
+  <div class="app-layout">
+
+    <!-- ── Sidebar: Criteria Form ──────────────────────────── -->
+    <aside class="sidebar" role="complementary" aria-label="Search criteria">
+      <p class="sidebar-title">Search Criteria</p>
+
+      <!-- Profile Selector -->
+      <div class="form-group">
+        <label class="form-label" for="profile-select">Profile</label>
+        <select class="form-select" id="profile-select">
+          <option value="" disabled selected>Loading profiles...</option>
+        </select>
+        <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem;">
+          Add profiles to <code style="color: var(--accent-hover)">data/</code> folder as <code
+            style="color: var(--accent-hover)">Name.json</code>
+        </div>
+      </div>
+
+
+      <!-- Run Search -->
+      <button class="btn-search" id="search-btn" onclick="runSearch()">
+        <span>🔍</span>
+        <span id="btn-text">Run Job Search</span>
+      </button>
+    </aside>
+
+    <!-- ── Main Area: Results ───────────────────────────────── -->
+    <main class="main-content" role="main">
+
+      <!-- Stats Bar -->
+      <div class="stats-bar" id="stats-bar" style="display:none;">
+        <div class="stats-left">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-raw">—</span>
+            <span class="stat-label">Jobs Found</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-filtered" style="color: var(--green);">—</span>
+            <span class="stat-label">Passed 65% Threshold</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-top">—</span>
+            <span class="stat-label">Top Score</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="controls-row" id="controls-row" style="display:none;">
+        <select class="control-select" id="filter-source" onchange="renderTable()">
+          <option value="">All Sources</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="indeed">Indeed</option>
+        </select>
+        <select class="control-select" id="filter-mode" onchange="renderTable()">
+          <option value="">All Modes</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="Remote">Remote</option>
+          <option value="On-site">On-site</option>
+        </select>
+        <select class="control-select" id="sort-by" onchange="renderTable()">
+          <option value="score-desc">Sort: Score ↓</option>
+          <option value="score-asc">Sort: Score ↑</option>
+          <option value="date-desc">Sort: Newest First</option>
+          <option value="salary-desc">Sort: Salary ↓</option>
+        </select>
+        <button class="btn-export" id="export-btn" onclick="exportCSV()">
+          ⬇ Export CSV
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div class="loading-state" id="loading-state">
+        <div class="loading-spinner"></div>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">
+          Running AI-powered job search...
+        </p>
+        <div class="loading-steps">
+          <div class="loading-step active" id="step-1">
+            <span class="loading-step-icon">🔵</span> Building candidate profile
+          </div>
+          <div class="loading-step" id="step-2">
+            <span class="loading-step-icon">⚪</span> Searching LinkedIn + Indeed
+          </div>
+          <div class="loading-step" id="step-3">
+            <span class="loading-step-icon">⚪</span> Deduplicating results
+          </div>
+          <div class="loading-step" id="step-4">
+            <span class="loading-step-icon">⚪</span> Scoring each job with Gemini
+          </div>
+          <div class="loading-step" id="step-5">
+            <span class="loading-step-icon">⚪</span> Filtering to &gt;65% matches
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty / Initial State -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state-icon">🎯</div>
+        <div class="empty-state-title">Ready to find your next role</div>
+        <p class="empty-state-desc">
+          Configure your search criteria on the left, then click
+          <strong>Run Job Search</strong>. Only jobs scoring &gt;65% match
+          against your profile will be shown.
+        </p>
+      </div>
+
+      <!-- Results Table -->
+      <div class="results-table-wrap" id="results-wrap" style="display:none;">
+        <table class="results-table" id="results-table">
+          <thead>
+            <tr>
+              <th onclick="sortBy('match_score')" id="th-score">
+                Match % <span class="sort-icon">▼</span>
+              </th>
+              <th>Job</th>
+              <th>Location</th>
+              <th>Salary</th>
+              <th>Source</th>
+              <th>Posted</th>
+              <th>Apply</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>

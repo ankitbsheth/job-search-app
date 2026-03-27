@@ -1,0 +1,24 @@
+# Job Search App — Python Dependencies
+
+# Web framework
+fastapi==0.109.2
+uvicorn[standard]==0.27.1
+
+# Environment variables
+python-dotenv==1.0.1
+
+# Google Gemini AI (for scoring)
+google-generativeai==0.4.1
+
+# Resume parsing (pypdf is pure Python, no C build required)
+pypdf==4.2.0
+python-docx==1.1.0
+
+# Fuzzy deduplication
+rapidfuzz==3.6.1
+
+# HTTP client (for live API calls)
+httpx==0.26.0
+
+# File upload support for FastAPI
+python-multipart==0.0.9

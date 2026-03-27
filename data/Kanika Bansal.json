@@ -1,0 +1,55 @@
+{
+  "name": "Kanika Bansal",
+  "current_title": "Associate Professor",
+  "years_experience": 5,
+  "skills": [
+    "Agile",
+    "Scrum",
+    "Jira",
+    "Confluence",
+    "Figma",
+    "Miro",
+    "Stakeholder Management",
+    "User Stories",
+    "Sprint Planning",
+    "Backlog Grooming",
+    "Product Roadmap",
+    "Requirements Gathering",
+    "Process Improvement",
+    "Microsoft Teams",
+    "Excel",
+    "Cross-functional Collaboration",
+    "Business Analysis"
+  ],
+  "industries": [
+    "Healthcare",
+    "Pharmacy",
+    "SaaS",
+    "Retail"
+  ],
+  "certifications": [],
+  "education": "Bachelor's Degree",
+  "target_titles": [
+    "Product Owner",
+    "Senior Product Owner",
+    "Product Manager",
+    "Senior Product Manager"
+  ],
+  "seniority": [
+    "Mid",
+    "Senior"
+  ],
+  "salary_min": 120000,
+  "salary_max": 160000,
+  "location": "Toronto, ON",
+  "radius_km": 50,
+  "work_mode": [
+    "Hybrid",
+    "Remote",
+    "On-site"
+  ],
+  "must_have_skills": [],
+  "nice_to_have_skills": [],
+  "dealbreakers": [],
+  "source": "placeholder"
+}
